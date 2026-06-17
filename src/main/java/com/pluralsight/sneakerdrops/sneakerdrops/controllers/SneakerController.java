@@ -1,8 +1,10 @@
-package com.pluralsight.sneakerdrops.sneakerdropsapi.controllers;
+package com.pluralsight.sneakerdrops.sneakerdrops.controllers;
 
 
-import com.pluralsight.sneakerdrops.sneakerdropsapi.models.Sneaker;
-import com.pluralsight.sneakerdrops.sneakerdropsapi.service.SneakerService;
+import com.pluralsight.sneakerdrops.sneakerdrops.models.Sneaker;
+import com.pluralsight.sneakerdrops.sneakerdrops.service.SneakerService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,5 +38,22 @@ public class SneakerController {
     @GetMapping("/count")
     public long count(){
         return sneakerService.count();
+    }
+
+    @PostMapping
+    public ResponseEntity<Sneaker> createSneaker(@RequestBody Sneaker sneaker){
+        Sneaker saveSneaker = sneakerService.createSneaker(sneaker);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saveSneaker);
+    }
+
+    @PutMapping("/{id}")
+    public Sneaker updateSneaker(@PathVariable long id, @RequestBody Sneaker sneaker){
+       return sneakerService.updateSneaker(id, sneaker);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable long id){
+        sneakerService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

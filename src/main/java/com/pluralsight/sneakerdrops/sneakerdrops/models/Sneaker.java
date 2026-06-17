@@ -1,4 +1,4 @@
-package com.pluralsight.sneakerdrops.sneakerdropsapi.models;
+package com.pluralsight.sneakerdrops.sneakerdrops.models;
 
 import jakarta.persistence.*;
 

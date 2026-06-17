@@ -1,8 +1,9 @@
-package com.pluralsight.sneakerdrops.sneakerdropsapi.service;
+package com.pluralsight.sneakerdrops.sneakerdrops.service;
 
-import com.pluralsight.sneakerdrops.sneakerdropsapi.data.BrandRepository;
-import com.pluralsight.sneakerdrops.sneakerdropsapi.data.SneakerRepository;
-import com.pluralsight.sneakerdrops.sneakerdropsapi.models.Sneaker;
+import com.pluralsight.sneakerdrops.sneakerdrops.data.BrandRepository;
+import com.pluralsight.sneakerdrops.sneakerdrops.data.SneakerRepository;
+import com.pluralsight.sneakerdrops.sneakerdrops.models.Brand;
+import com.pluralsight.sneakerdrops.sneakerdrops.models.Sneaker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -43,5 +44,34 @@ public class SneakerService {
 
     public long count(){
         return sneakerRepository.count();
+    }
+
+    public Sneaker createSneaker(Sneaker sneaker) {
+        sneaker.setId(null);
+        sneaker.setBrand(resloveBrand(sneaker));
+        return sneakerRepository.save(sneaker);
+    }
+
+    public Sneaker updateSneaker(long id, Sneaker updatedSneaker){
+        Sneaker currentSneaker = byId(id);
+
+        currentSneaker.setBrand(updatedSneaker.getBrand());
+        currentSneaker.setModel(updatedSneaker.getModel());
+        currentSneaker.setPrice(updatedSneaker.getPrice());
+        currentSneaker.setReleaseYear(updatedSneaker.getReleaseYear());
+
+        return sneakerRepository.save(currentSneaker);
+    }
+
+    public void delete(long id){
+        sneakerRepository.delete(byId(id));
+    }
+
+
+    private Brand resloveBrand(Sneaker sneaker){
+        if(sneaker.getBrand() == null || sneaker.getBrand().getId() == null){
+            return null;
+        }
+        return brandRepository.findById(sneaker.getBrand().getId()).orElse(null);
     }
 }
